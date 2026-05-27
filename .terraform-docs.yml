@@ -1,0 +1,39 @@
+---
+formatter: markdown
+header-from: main.tf
+recursive:
+  enabled: false
+
+sections:
+  show:
+    - header
+    - inputs
+    - outputs
+    - providers
+    - resources
+
+content: |-
+  {{ .Header }}
+
+  ## Usage
+
+  ```hcl
+  module "main" {
+    source = "../../modules/{{ .ModuleName }}"
+
+    {{ range .Module.Inputs }}{{ .Name }} = {{ if .HasDefault }}{{ .Default }}{{ else }}<{{ .Name }}>{{ end }}
+    {{ end }}
+  }
+  ```
+
+  {{ .Inputs }}
+
+  {{ .Outputs }}
+
+  {{ .Providers }}
+
+  {{ .Resources }}
+
+output:
+  file: README.md
+  mode: replace

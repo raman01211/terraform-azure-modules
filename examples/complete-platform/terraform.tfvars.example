@@ -1,0 +1,17 @@
+resource_group_name    = "remediai-platform"
+environment            = "dev"
+vnet_name              = "dev-platform-vnet"
+vnet_address_space     = ["10.0.0.0/16"]
+monitor_workspace_name = "dev-platform-logs"
+keyvault_name          = "dev-platform-kv"
+aks_cluster_name       = "dev-platform-aks"
+postgres_server_name   = "dev-platform-pg"
+postgres_admin_login   = "pgadmin"
+postgres_admin_password = "ChangeMe123!"
+ops_email              = "ops@example.com"
+
+tags = {
+  Environment = "dev"
+  ManagedBy   = "Terraform"
+  Project     = "RemediAI"
+}
